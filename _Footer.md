@@ -104,6 +104,8 @@ PLT 存放可执行代码（跳转逻辑），GOT 存放数据（函数实际地
 
 关键2：指定哪些地址
 1）需要该程序可访问
+![image](https://github.com/user-attachments/assets/68ae4389-f372-4a54-874f-95b5007b1f9c)
+![image](https://github.com/user-attachments/assets/bf0dd147-e29c-4061-b925-1a3023deac12)
 
 
 
