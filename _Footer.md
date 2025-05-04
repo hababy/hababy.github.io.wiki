@@ -76,6 +76,10 @@ GOT表（Global Offset Table，全局偏移表） 是动态链接程序在运行
 .got 节：存储全局变量的地址。
 .got.plt 节：存储外部函数的地址（与 PLT 配合使用）。
 
+(gdb) x/4wx &printf@got.plt  # 查看 printf 的 GOT 条目
+(gdb) info functions printf  # 查看 printf 的地址
+
+
 PLT（Procedure Linkage Table，过程链接表） 是程序动态链接的核心机制之一，用于在运行时解析和调用共享库（如 libc）中的函数。它与 GOT（Global Offset Table，全局偏移表） 协同工作，实现高效的函数地址绑定（即 延迟绑定，Lazy Binding）。以下是其核心原理、工作流程及安全意义的详细解析：
 
 一、PLT 的核心作用
@@ -89,10 +93,22 @@ PLT（Procedure Linkage Table，过程链接表） 是程序动态链接的核�
 PLT 存放可执行代码（跳转逻辑），GOT 存放数据（函数实际地址）。
 
 原理：
+栈中必定存有变量的值，当值被当作地址解析时，可以指定地址-》
 占位符：addr%k$s，addr为指定的地址，这个会将%s对应为该占位符，因为%s理论上是取对应位置【内容为地址】的内容，取地址时会取addr，进而获取到addr的内容
-关键：格式化字符串为第几个参数-k, 
+关键1：格式化字符串为第几个参数-k, 
 ![image](https://github.com/user-attachments/assets/ba4f7f39-cc7f-4313-8451-b70b603497fa)
-* 为什么stack第四个参数记录了占位符
+* 为什么stack第四个参数记录了占位符【理解是内容必须有个地方存】
+技巧：ABBA%p%p%p%p%p, 第几个打印的地址符合占位符前四/八个字符（32/64）特征就是第几个
+![image](https://github.com/user-attachments/assets/96cfe1dd-38d5-46bf-aa80-2fb34dd2f492)
+如图，第四个 ABBA 0xffc38dc0 0xf7ec67b0 0x804919d 0x41424241 0x70257025
+
+关键2：指定哪些地址
+1）需要该程序可访问
+
+
+
+
+
 
 
 ### 修改内存
