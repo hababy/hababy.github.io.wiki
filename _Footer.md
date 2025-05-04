@@ -48,9 +48,20 @@ type
 程序访问该程序不可访问的地址时会崩溃，%s%s%s%s%s%s%s%s%s
 ![image](https://github.com/user-attachments/assets/a45384ba-1b0a-491b-bebd-6254ff80fd41)
 ### 泄露内存
-
-
 #### 泄露栈内存
+`#include <stdio.h>
+int main() {
+  char s[100];
+  int a = 1, b = 0x22222222, c = -1;
+  scanf("%s", s);
+  printf("%08x.%08x.%08x.%s\n", a, b, c, s);
+  printf(s);
+  return 0;
+}`
+通过修改s的type，可以获取栈中相对s之后的数据【%p,%s,%d,%n$s等】
+![image](https://github.com/user-attachments/assets/bc99a08c-9dcc-4e9e-81e2-a4fe8a942779)
+
+
 #### 泄露任意地址内存
 ### 修改内存
 #### 修改栈内存
