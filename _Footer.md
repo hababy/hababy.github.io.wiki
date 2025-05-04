@@ -88,6 +88,11 @@ PLT（Procedure Linkage Table，过程链接表） 是程序动态链接的核�
 代码与数据分离
 PLT 存放可执行代码（跳转逻辑），GOT 存放数据（函数实际地址）。
 
+原理：
+占位符：addr%k$s，addr为指定的地址，这个会将%s对应为该占位符，因为%s理论上是取对应位置【内容为地址】的内容，取地址时会取addr，进而获取到addr的内容
+关键：格式化字符串为第几个参数-k, 
+![image](https://github.com/user-attachments/assets/ba4f7f39-cc7f-4313-8451-b70b603497fa)
+* 为什么stack第四个参数记录了占位符
 
 
 ### 修改内存
