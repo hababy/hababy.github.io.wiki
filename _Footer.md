@@ -63,6 +63,9 @@ int main() {
 
 
 #### 泄露任意地址内存
+ASLR
+在计算机科学中，地址空间配置随机加载（英语：Address space layout randomization，缩写ASLR，又称地址空间配置随机化、地址空间布局随机化）是一种防范内存损坏漏洞被利用的计算机安全技术。[地址在运行前是不确定的]，防御基于内存地址预测的攻击（如缓冲区溢出、ROP攻击）。
+
 GOT表（Global Offset Table，全局偏移表） 是动态链接程序在运行时用于解析和访问全局变量、函数地址的核心机制。它常与 PLT（Procedure Linkage Table，过程链接表） 配合使用，实现 延迟绑定（Lazy Binding）。以下是深入解析：
 
 1. GOT 的作用
@@ -106,7 +109,7 @@ PLT 存放可执行代码（跳转逻辑），GOT 存放数据（函数实际地
 1）需要该程序可访问
 ![image](https://github.com/user-attachments/assets/68ae4389-f372-4a54-874f-95b5007b1f9c)
 ![image](https://github.com/user-attachments/assets/bf0dd147-e29c-4061-b925-1a3023deac12)
-
+成功获取scanf地址
 
 
 
