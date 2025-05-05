@@ -43,25 +43,23 @@ ELF Header 描述了 ELF 文件的概要信息，利用这个数据结构可以�
 位于目标文件开头
 
 `
-
-#define EI_NIDENT   16
-typedef struct {
-    unsigned char   e_ident[EI_NIDENT];
-    ELF32_Half      e_type;
-    ELF32_Half      e_machine;
-    ELF32_Word      e_version;
-    ELF32_Addr      e_entry;
-    ELF32_Off       e_phoff;
-    ELF32_Off       e_shoff;
-    ELF32_Word      e_flags;
-    ELF32_Half      e_ehsize;
-    ELF32_Half      e_phentsize;
-    ELF32_Half      e_phnum;
-    ELF32_Half      e_shentsize;
-    ELF32_Half      e_shnum;
-    ELF32_Half      e_shstrndx;
-} Elf32_Ehdr;
-
+`#define EI_NIDENT   16`
+`typedef struct {`
+    `unsigned char   e_ident[EI_NIDENT];`
+    `ELF32_Half      e_type;`
+    `ELF32_Half      e_machine;`
+    `ELF32_Word      e_version;`
+    `ELF32_Addr      e_entry;`
+    `ELF32_Off       e_phoff;`
+    `ELF32_Off       e_shoff;`
+    `ELF32_Word      e_flags;`
+    `ELF32_Half      e_ehsize;`
+    `ELF32_Half      e_phentsize;`
+    `ELF32_Half      e_phnum;`
+    `ELF32_Half      e_shentsize;`
+    `ELF32_Half      e_shnum;`
+    `ELF32_Half      e_shstrndx;`
+`} Elf32_Ehdr;`
 `
 
 ## 4.1 e_ident
