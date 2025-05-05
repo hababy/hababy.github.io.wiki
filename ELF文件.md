@@ -60,12 +60,30 @@ typedef struct {
     ELF32_Half      e_shstrndx;
 } Elf32_Ehdr;`
 ## 4.1 e_ident
-8字节数组，
+16字节数组，
 ![image](https://github.com/user-attachments/assets/8edc7ad3-51a6-4b4e-9959-183f1e2d8ec2)
 
 文件的头 4 个字节，被称作 “魔数”，固定为0x7FELF，标识该文件是一个 ELF 目标文件
 EI_CLASS，32/64位
 EI_DATA，多字节数据存储方式——小端/大端
+EI_VERSION，ELF 头的版本号【无意义】，内容同e_version
+EI_PAD，余下的字节被填充为0
+![image](https://github.com/user-attachments/assets/5f55eaee-6a44-4efc-9979-5e6baf18399c)
+
+
+## 4.2 e_type，2字节
+表示ELF目标文件类型，新增核心转储文件【程序异常终止生成的快照】
+
+## 4.3 e_machine，2字节
+可以运行的机器架构
+
+## 4.4 e_version，4字节
+标识目标文件的版本
+
+## 4.5 e_entry，4/8字节
+可执行文件需要，其他文件为0；进程入口虚拟地址
+
+## 
 
 # 拓展
 ## 1.位域
