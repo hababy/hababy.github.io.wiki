@@ -42,6 +42,7 @@ linux执行的程序
 ELF Header 描述了 ELF 文件的概要信息，利用这个数据结构可以索引到 ELF 文件的全部信息
 位于目标文件开头
 `
+
 #define EI_NIDENT   16
 
 typedef struct {
@@ -67,14 +68,11 @@ typedef struct {
     ELF32_Half      e_phentsize;
 
     ELF32_Half      e_phnum;
-
     ELF32_Half      e_shentsize;
-
     ELF32_Half      e_shnum;
-
     ELF32_Half      e_shstrndx;
-
 } Elf32_Ehdr;
+
 `
 ## 4.1 e_ident
 16字节数组，
