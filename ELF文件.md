@@ -85,8 +85,38 @@ EI_PAD，余下的字节被填充为0
 ![image](https://github.com/user-attachments/assets/5433e80f-ae43-4e0e-8697-0d302625aea7)
 ![image](https://github.com/user-attachments/assets/aa035b1f-e3c2-437e-86ad-4a6f7f8f84f4)
 
-## 4.6 e_phoff，8字节
+## 4.6 e_phoff，4字节/8字节
 起始地址偏移，程序头表开始的位置
+e_phoff与之后要介绍的e_phentsize和e_phnum这三个成员描述了 ELF 文件中关于程序头表部分的信息，e_phoff：起始地址偏移，程序头表开始的位置；e_phentsize：程序头表中每个表项的大小；e_phnum：表项的数量。
+
+## 4.7 e_shoff，4字节/8字节
+节头表在文件中的字节偏移
+e_shoff与之后要介绍的e_shentsize和e_shnum这三个成员描述了 ELF 文件中关于节头表部分的信息，e_shoff：起始地址偏移，节头表开始的位置；e_shentsize：节头表中每个表项的大小；e_shnum：表项的数量。
+
+## 4.8 e_flag，4字节/8字节
+文件中与特定处理器相关的标志
+一般全0
+
+## 4.9 e_ehsize，2字节
+ELF Header长度，36+4*4/36+4*8
+
+## 4.10 e_phentsize，2字节
+程序头部表中每个表项的字节长度。每个表项的大小相同
+
+## 4.11 e_phnum，2字节
+程序头部表的项数，e_phnum 与 e_phentsize 的乘积即为程序头部表的字节长度。如果文件中没有程序头部表，则该项值为 0。
+
+## 4.12 e_shentsize，2字节
+节头的字节长度。一个节头是节头表中的一项；节头表中所有项占据的空间大小相同。
+
+## 4.13 e_shnum，2字节
+这一项给出节头表中的项数， e_shnum 与 e_shentsize 的乘积即为节头表的字节长度。如果文件中没有节头表，则该项值为 0。
+
+## 4.14 e_shstrndx，2字节
+这一项给出节头表中与节名字符串表相关的表项的索引值（Section Header table InDeX related with section name STRing table）。如果文件中没有节名字符串表，则该项值为SHN_UNDEF。关于细节的介绍，请参考后面的 “节” 和“字符串表”部分。
+
+# 5.程序头表
+
 
 # 拓展
 ## 1.位域
