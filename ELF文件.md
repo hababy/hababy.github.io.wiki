@@ -41,26 +41,8 @@ linux执行的程序
 # 4.ELF Header
 ELF Header 描述了 ELF 文件的概要信息，利用这个数据结构可以索引到 ELF 文件的全部信息
 位于目标文件开头
+![image](https://github.com/user-attachments/assets/03913131-f8c8-4688-92c0-91a5efd723e3)
 
-`
-`#define EI_NIDENT   16`
-`typedef struct {`
-    `unsigned char   e_ident[EI_NIDENT];`
-    `ELF32_Half      e_type;`
-    `ELF32_Half      e_machine;`
-    `ELF32_Word      e_version;`
-    `ELF32_Addr      e_entry;`
-    `ELF32_Off       e_phoff;`
-    `ELF32_Off       e_shoff;`
-    `ELF32_Word      e_flags;`
-    `ELF32_Half      e_ehsize;`
-    `ELF32_Half      e_phentsize;`
-    `ELF32_Half      e_phnum;`
-    `ELF32_Half      e_shentsize;`
-    `ELF32_Half      e_shnum;`
-    `ELF32_Half      e_shstrndx;`
-`} Elf32_Ehdr;`
-`
 
 ## 4.1 e_ident
 16字节数组，
@@ -119,6 +101,7 @@ ELF Header长度，36+4*4/36+4*8
 这一项给出节头表中与节名字符串表相关的表项的索引值（Section Header table InDeX related with section name STRing table）。如果文件中没有节名字符串表，则该项值为SHN_UNDEF。关于细节的介绍，请参考后面的 “节” 和“字符串表”部分。
 
 # 5.程序头表
+![image](https://github.com/user-attachments/assets/0964e1c8-530c-42d5-9ca5-5ff2e4c75049)
 
 
 # 拓展
@@ -148,4 +131,6 @@ ELF Header长度，36+4*4/36+4*8
 
 跨平台通信：由于大端和小端系统对多字节数据的存储方式不同，因此在跨平台通信时需要注意字节序的问题。例如，在网络通信中，通常采用大端（网络字节序）作为统一的字节序标准。
 编程与调试：在编程过程中，了解目标系统的字节序有助于正确处理多字节数据。在调试过程中，字节序问题可能导致数据解析错误，因此需要注意检查相关代码。
+
+## 3.页
 
