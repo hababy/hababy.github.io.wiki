@@ -82,8 +82,11 @@ EI_PAD，余下的字节被填充为0
 
 ## 4.5 e_entry，4/8字节
 可执行文件需要，其他文件为0；进程入口虚拟地址
+![image](https://github.com/user-attachments/assets/5433e80f-ae43-4e0e-8697-0d302625aea7)
+![image](https://github.com/user-attachments/assets/aa035b1f-e3c2-437e-86ad-4a6f7f8f84f4)
 
-## 
+## 4.6 e_phoff，8字节
+起始地址偏移，程序头表开始的位置
 
 # 拓展
 ## 1.位域
