@@ -42,6 +42,7 @@ linux执行的程序
 ELF Header 描述了 ELF 文件的概要信息，利用这个数据结构可以索引到 ELF 文件的全部信息
 位于目标文件开头
 ![image](https://github.com/user-attachments/assets/03913131-f8c8-4688-92c0-91a5efd723e3)
+![image](https://github.com/user-attachments/assets/bdefbe3e-3341-4c69-a34c-657ec0aad81c)
 
 
 ## 4.1 e_ident
@@ -50,9 +51,13 @@ ELF Header 描述了 ELF 文件的概要信息，利用这个数据结构可以�
 
 文件的头 4 个字节，被称作 “魔数”，固定为0x7FELF，标识该文件是一个 ELF 目标文件
 EI_CLASS，32/64位
+
 EI_DATA，多字节数据存储方式——小端/大端
+
 EI_VERSION，ELF 头的版本号【无意义】，内容同e_version
+
 EI_PAD，余下的字节被填充为0
+
 ![image](https://github.com/user-attachments/assets/5f55eaee-6a44-4efc-9979-5e6baf18399c)
 
 
